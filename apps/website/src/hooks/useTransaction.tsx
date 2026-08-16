@@ -29,47 +29,56 @@ const useTransaction = ({ user }: Props) => {
 	});
 
 	const payTransaction = async () => {
-		if (!data && !user) {
+		if (!data || !user || !data.flightDetail || !data.seatDetail) {
 			return null;
 		}
 
-		const totalPrice = Number(
-			data?.flightDetail?.price ?? 0 + selectedSeat.additionalPrice
-		);
+		const totalPrice =
+			(data.flightDetail.price ?? 0) + selectedSeat.additionalPrice;
 
 		const bodyData = {
 			bookingDate: new Date(),
-			customerId: user?.id,
-			flightId: data?.flightDetail?.id,
+			customerId: user.id,
+			flightId: data.flightDetail.id,
 			price: totalPrice,
-			seatId: data?.seatDetail?.id,
-			departureCityCode: data?.flightDetail?.departureCityCode,
-			destinationCityCode: data?.flightDetail?.destinationCityCode,
+			seatId: data.seatDetail.id,
+			departureCityCode: data.flightDetail.departureCityCode,
+			destinationCityCode: data.flightDetail.destinationCityCode,
 		};
 
 		try {
 			setIsLoading(true);
 			const transaction = await transactionMutate.mutateAsync(bodyData);
 
+			if (!transaction?.midtrans?.token) {
+				setIsLoading(false);
+				alert("Gagal memproses pembayaran");
+				return;
+			}
+
 			// handle midtrans
-			window.snap.pay(transaction.midtrans.token, {
-				onSuccess: (result: unknown) => {
-					console.log(result);
-					router.push("/success-checkout");
-				},
-				onPending: (result: unknown) => {
-					console.log(result);
-					router.push("/success-checkout");
-				},
-				onError: (result: unknown) => {
-					console.log(result);
-					alert("Transaksi gagal silahkan cobalagi");
-				},
-				onClose: (result: unknown) => {
-					console.log(result);
-					alert("Transaksi gagal silahkan cobalagi");
-				},
-			});
+			if (typeof window !== "undefined" && window.snap) {
+				window.snap.pay(transaction.midtrans.token, {
+					onSuccess: (result: unknown) => {
+						console.log(result);
+						router.push("/success-checkout");
+					},
+					onPending: (result: unknown) => {
+						console.log(result);
+						router.push("/success-checkout");
+					},
+					onError: (result: unknown) => {
+						console.log(result);
+						alert("Transaksi gagal silahkan coba lagi");
+					},
+					onClose: (result: unknown) => {
+						console.log(result);
+						alert("Transaksi belum diselesaikan");
+					},
+				});
+			} else {
+				router.push("/success-checkout");
+			}
 
 			setIsLoading(false);
 		} catch (error) {

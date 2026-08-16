@@ -99,15 +99,19 @@ export const mappingSeats = (seats: FlightSeat[]) => {
 	).length;
 	const totalSeatFirst = seats.filter((item) => item.type === "FIRST").length;
 
-	const economy = seats.filter(
+	const economyBooked = seats.filter(
 		(item) => item.type === "ECONOMY" && item.isBooked
 	).length;
-	const business = seats.filter(
+	const businessBooked = seats.filter(
 		(item) => item.type === "BUSINESS" && item.isBooked
 	).length;
-	const first = seats.filter(
+	const firstBooked = seats.filter(
 		(item) => item.type === "FIRST" && item.isBooked
 	).length;
+
+	const economy = totalSeatEconomy - economyBooked;
+	const business = totalSeatBusiness - businessBooked;
+	const first = totalSeatFirst - firstBooked;
 
 	return {
 		economy,

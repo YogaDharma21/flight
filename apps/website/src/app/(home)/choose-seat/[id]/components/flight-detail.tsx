@@ -71,7 +71,7 @@ export default function FlightDetail({ flight, session }: FlightDetailProps) {
 				<div className="flex flex-col gap-[10px] w-full">
 					<div className="flex justify-center shrink-0">
 						<img
-							src="../assets/images/icons/plane-dotted-curve.svg"
+							src="/assets/images/icons/plane-dotted-curve.svg"
 							alt="icon"
 						/>
 					</div>
@@ -113,27 +113,27 @@ export default function FlightDetail({ flight, session }: FlightDetailProps) {
 						</div>
 						<div className="flex h-fit">
 							<img
-								src="../assets/images/icons/Star.svg"
+								src="/assets/images/icons/Star.svg"
 								className="w-5 h-5"
 								alt="star"
 							/>
 							<img
-								src="../assets/images/icons/Star.svg"
+								src="/assets/images/icons/Star.svg"
 								className="w-5 h-5"
 								alt="star"
 							/>
 							<img
-								src="../assets/images/icons/Star.svg"
+								src="/assets/images/icons/Star.svg"
 								className="w-5 h-5"
 								alt="star"
 							/>
 							<img
-								src="../assets/images/icons/Star.svg"
+								src="/assets/images/icons/Star.svg"
 								className="w-5 h-5"
 								alt="star"
 							/>
 							<img
-								src="../assets/images/icons/Star.svg"
+								src="/assets/images/icons/Star.svg"
 								className="w-5 h-5"
 								alt="star"
 							/>

@@ -6,7 +6,7 @@ import { lucia } from "@/lib/auth";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 
-import bcrypt from "bcrypt";
+import { compare } from "@node-rs/bcrypt";
 import prisma from "../../../../../lib/prisma";
 
 export async function signInUser(
@@ -42,7 +42,7 @@ export async function signInUser(
 		};
 	}
 
-	const validPassword = await bcrypt.compare(
+	const validPassword = await compare(
 		validate.data.password,
 		existingUser.password
 	);

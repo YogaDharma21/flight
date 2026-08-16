@@ -48,35 +48,35 @@ export default function FlightCard({ user }: FlightCardProps) {
 						<Image
 							width={20}
 							height={20}
-							src="../assets/images/icons/Star.svg"
+							src="/assets/images/icons/Star.svg"
 							className="w-5 h-5"
 							alt="star"
 						/>
 						<Image
 							width={20}
 							height={20}
-							src="../assets/images/icons/Star.svg"
+							src="/assets/images/icons/Star.svg"
 							className="w-5 h-5"
 							alt="star"
 						/>
 						<Image
 							width={20}
 							height={20}
-							src="../assets/images/icons/Star.svg"
+							src="/assets/images/icons/Star.svg"
 							className="w-5 h-5"
 							alt="star"
 						/>
 						<Image
 							width={20}
 							height={20}
-							src="../assets/images/icons/Star.svg"
+							src="/assets/images/icons/Star.svg"
 							className="w-5 h-5"
 							alt="star"
 						/>
 						<Image
 							width={20}
 							height={20}
-							src="../assets/images/icons/Star.svg"
+							src="/assets/images/icons/Star.svg"
 							className="w-5 h-5"
 							alt="star"
 						/>
@@ -127,7 +127,9 @@ export default function FlightCard({ user }: FlightCardProps) {
 				</div>
 				<div className="flex justify-between text-flysha-black">
 					<span>Seat Choosen</span>
-					<span className="font-semibold">3C</span>
+					<span className="font-semibold">
+						{data?.seatDetail?.seatNumber}
+					</span>
 				</div>
 				<div className="flex justify-between text-flysha-black">
 					<span>Passport No.</span>

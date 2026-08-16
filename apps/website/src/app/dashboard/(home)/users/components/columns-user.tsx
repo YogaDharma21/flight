@@ -1,7 +1,12 @@
 import type { User } from "@prisma/client";
 import type { ColumnDef } from "@tanstack/react-table";
 
-export const columns: ColumnDef<User>[] = [
+export type UserColumn = Pick<
+	User,
+	"id" | "name" | "email" | "role" | "passport"
+>;
+
+export const columns: ColumnDef<UserColumn>[] = [
 	{
 		accessorKey: "name",
 		header: "Nama",
@@ -15,3 +20,4 @@ export const columns: ColumnDef<User>[] = [
 		header: "Passport",
 	},
 ];
+

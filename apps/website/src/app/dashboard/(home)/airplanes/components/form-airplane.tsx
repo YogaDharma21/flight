@@ -69,7 +69,7 @@ const FormAirplane: FC<FormAirplaneProps> = ({ type, defaultValues }) => {
 					placeholder="Upload foto..."
 					name="image"
 					id="image"
-					required
+					required={type !== "EDIT"}
 				/>
 			</div>
 

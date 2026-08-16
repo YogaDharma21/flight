@@ -55,7 +55,7 @@ export default function TicketCard({ data }: TicketCardProps) {
 						{data.flight.departureCityCode}
 					</p>
 				</div>
-				<img src="../assets/images/icons/plane-dotted.svg" alt="icon" />
+				<img src="/assets/images/icons/plane-dotted.svg" alt="icon" />
 				<div className="flex flex-col gap-[2px] text-center">
 					<p className="font-bold text-lg">
 						{dateFormat(data.flight.arrivalDate, "HH:mm")}

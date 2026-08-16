@@ -1,3 +1,5 @@
+"use client";
+
 import type { FlightSeat } from "@prisma/client";
 import React, { createContext, useState, type FC, type ReactNode } from "react";
 

@@ -115,7 +115,7 @@ export default function FormFlight({
 							defaultValues?.departureDate
 								? dateFormat(
 										defaultValues?.departureDate,
-										"YYYY-MM-DDTHH:MM"
+										"YYYY-MM-DDTHH:mm"
 								  )
 								: undefined
 						}
@@ -155,7 +155,7 @@ export default function FormFlight({
 							defaultValues?.arrivalDate
 								? dateFormat(
 										defaultValues?.arrivalDate,
-										"YYYY-MM-DDTHH:MM"
+										"YYYY-MM-DDTHH:mm"
 								  )
 								: undefined
 						}

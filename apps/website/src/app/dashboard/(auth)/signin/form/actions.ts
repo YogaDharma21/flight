@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { formSchema } from "./validation";
-import bcrypt from "bcrypt";
+import { compare } from "@node-rs/bcrypt";
 import { lucia } from "@/lib/auth";
 import { cookies } from "next/headers";
 import prisma from "../../../../../../lib/prisma";
@@ -43,7 +43,7 @@ export async function handleSignIn(
 		};
 	}
 
-	const validPassword = await bcrypt.compare(
+	const validPassword = await compare(
 		values.data.password,
 		existingUser.password
 	);

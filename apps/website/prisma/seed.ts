@@ -1,14 +1,16 @@
 const {PrismaClient} = require('@prisma/client')
-const bcrypt = require('bcrypt');
+const {hashSync} = require('@node-rs/bcrypt');
 
 const prisma = new PrismaClient()
 
 async function main() {
 
-    const password = bcrypt.hashSync("admin123", 10)
+    const password = hashSync("admin123")
 
-    const userSeed = await prisma.user.create({
-        data: {
+    const userSeed = await prisma.user.upsert({
+        where: { email: "admin@mail.com" },
+        update: {},
+        create: {
             email: "admin@mail.com",
             name: "Admin",
             role: "ADMIN",

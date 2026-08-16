@@ -54,9 +54,10 @@ export default async function HomePage() {
 										<select
 											name="departure"
 											id="departure"
+											defaultValue=""
 											className="font-semibold text-[22px] leading-[26.63px] appearance-none bg-[url(/assets/images/icons/arrow-down.svg)] bg-no-repeat bg-[right_1px] pr-[30px]"
 										>
-											<option value="" disabled selected>
+											<option value="" disabled>
 												Departure
 											</option>
 											{filter?.map((val, key) => (
@@ -90,9 +91,10 @@ export default async function HomePage() {
 										<select
 											name="arrival"
 											id="arrival"
+											defaultValue=""
 											className="font-semibold text-[22px] leading-[26.63px] appearance-none bg-[url(/assets/images/icons/arrow-down.svg)] bg-no-repeat bg-[right_1px] pr-[30px]"
 										>
-											<option value="" disabled selected>
+											<option value="" disabled>
 												Arrival
 											</option>
 											{filter?.map((val, key) => (
