@@ -6,23 +6,31 @@ on:
   pull_request:
     branches: [main, master]
 
+permissions:
+  contents: read
+  pull-requests: read
+
 jobs:
   detect-changes:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
     outputs:
-      web: ${{ steps.filter.outputs.web }}
+      website: ${{ steps.filter.outputs.website }}
       mobile: ${{ steps.filter.outputs.mobile }}
       desktop: ${{ steps.filter.outputs.desktop }}
       backend: ${{ steps.filter.outputs.backend }}
       cli: ${{ steps.filter.outputs.cli }}
+      extension: ${{ steps.filter.outputs.extension }}
     steps:
       - uses: actions/checkout@v4
       - uses: dorny/paths-filter@v3
         id: filter
         with:
           filters: |
-            web:
-              - 'apps/web/**'
+            website:
+              - 'apps/website/**'
             mobile:
               - 'apps/mobile/**'
             desktop:
@@ -31,17 +39,38 @@ jobs:
               - 'apps/backend/**'
             cli:
               - 'apps/cli/**'
+            extension:
+              - 'apps/extension/**'
 
-  build-web:
+  build-website:
     needs: detect-changes
-    if: needs.detect-changes.outputs.web == 'true'
+    if: needs.detect-changes.outputs.website == 'true'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build Web App
-        run: echo "Building web app"
-      - name: Test Web App
-        run: echo "Testing web app"
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+          cache-dependency-path: apps/website/package-lock.json
+      - name: Install dependencies
+        working-directory: apps/website
+        run: npm ci
+      - name: Generate Prisma Client
+        working-directory: apps/website
+        run: npx prisma generate
+      - name: Lint
+        working-directory: apps/website
+        run: npm run lint
+      - name: Build
+        working-directory: apps/website
+        env:
+          POSTGRES_PRISMA_URL: ${{ secrets.POSTGRES_PRISMA_URL || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          POSTGRES_URL_NON_POOLING: ${{ secrets.POSTGRES_URL_NON_POOLING || 'postgresql://postgres:postgres@localhost:5432/postgres' }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL || 'https://qwppluktvkyfqhyrceye.supabase.co' }}
+          NEXT_PUBLIC_SUPABASE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_KEY || 'sb_publishable_placeholder' }}
+        run: npm run build
 
   build-mobile:
     needs: detect-changes
@@ -86,3 +115,14 @@ jobs:
         run: echo "Building CLI app"
       - name: Test CLI App
         run: echo "Testing CLI app"
+
+  build-extension:
+    needs: detect-changes
+    if: needs.detect-changes.outputs.extension == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Extension App
+        run: echo "Building extension app"
+      - name: Test Extension App
+        run: echo "Testing extension app"
