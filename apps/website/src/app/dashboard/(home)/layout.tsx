@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import React from "react";
-import "../../globals.css";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
 
