@@ -1,6 +1,6 @@
 import type { NextRequest } from "next/server";
 import prisma from "../../../../lib/prisma";
-import type { TypeSeat } from "@prisma/client";
+import type { Prisma, TypeSeat } from "@prisma/client";
 
 export async function POST(request: NextRequest) {
 	const body = await request.json();
@@ -13,32 +13,39 @@ export async function POST(request: NextRequest) {
 	}
 
 	try {
+		const where: Prisma.FlightWhereInput = {};
+
+		if (body.departure) {
+			where.departureCity = body.departure;
+		}
+
+		if (body.arrival) {
+			where.destinationCity = body.arrival;
+		}
+
+		if (body.seat) {
+			where.seats = {
+				some: {
+					type: body.seat as TypeSeat,
+					isBooked: false,
+				},
+			};
+		}
+
+		if (departureDate) {
+			where.departureDate = {
+				gte: departureDate,
+			};
+		}
+
+		if (Array.isArray(body.planeIds) && body.planeIds.length > 0) {
+			where.planeId = {
+				in: body.planeIds,
+			};
+		}
+
 		const data = await prisma.flight.findMany({
-			where: {
-				departureCity: body.departure !== null ? body.departure : {},
-				destinationCity: body.arrival !== null ? body.arrival : {},
-				seats:
-					body.seat !== null
-						? {
-								some: {
-									type: body.seat as TypeSeat,
-									isBooked: false,
-								},
-						  }
-						: {},
-				departureDate:
-					departureDate !== null
-						? {
-								gte: departureDate,
-						  }
-						: {},
-				planeId:
-					body.planeIds.length > 0
-						? {
-								in: body.planeIds,
-						  }
-						: {},
-			},
+			where,
 			include: {
 				plane: true,
 			},
@@ -55,3 +62,4 @@ export async function POST(request: NextRequest) {
 		);
 	}
 }
+

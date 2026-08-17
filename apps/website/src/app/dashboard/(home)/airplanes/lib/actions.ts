@@ -46,7 +46,7 @@ export async function saveAirplane(
 	if (uploadedFile instanceof Error) {
 		return {
 			errorTitle: "Failed to upload file",
-			errorDesc: ["Terjadi masalah pada koneksi, silahkan coba lagi"],
+			errorDesc: [uploadedFile.message || "Terjadi masalah pada koneksi, silahkan coba lagi"],
 		};
 	}
 
@@ -109,7 +109,7 @@ export async function updateAirplane(
 		if (uploadedFile instanceof Error) {
 			return {
 				errorTitle: "Failed to upload file",
-				errorDesc: ["Terjadi masalah pada koneksi, silahkan coba lagi"],
+				errorDesc: [uploadedFile.message || "Terjadi masalah pada koneksi, silahkan coba lagi"],
 			};
 		}
 
@@ -164,7 +164,7 @@ export async function deleteAirplane(
 	if (deletedFile instanceof Error) {
 		return {
 			errorTitle: "Failed to delete file",
-			errorDesc: ["Terjadi masalah pada koneksi, silahkan coba lagi"],
+			errorDesc: [deletedFile.message || "Terjadi masalah pada koneksi, silahkan coba lagi"],
 		};
 	}
 

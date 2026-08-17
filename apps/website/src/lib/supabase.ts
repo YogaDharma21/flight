@@ -27,7 +27,11 @@ export const uploadFile = async (file: File) => {
 	} catch (error) {
 		console.log(error);
 
-		return error;
+		if (error instanceof Error) {
+			return error;
+		}
+
+		return new Error("Unknown storage error");
 	}
 };
 
@@ -53,6 +57,10 @@ export const deleteFile = async (filename: string) => {
 	} catch (error) {
 		console.log(error);
 
-		return error;
+		if (error instanceof Error) {
+			return error;
+		}
+
+		return new Error("Unknown storage error");
 	}
 };

@@ -74,6 +74,15 @@ export async function POST(request: NextRequest) {
 		return Response.json({ midtrans, transaction_id: transaction.id });
 	} catch (error) {
 		console.log(error);
-		return Response.json({ error }, { status: 500 });
+		return Response.json(
+			{
+				error: true,
+				message:
+					error instanceof Error
+						? error.message
+						: "Failed to create transaction",
+			},
+			{ status: 500 }
+		);
 	}
 }

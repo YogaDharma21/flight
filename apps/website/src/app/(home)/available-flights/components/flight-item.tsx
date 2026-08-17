@@ -71,7 +71,7 @@ export default function FlightItem({ data }: FlightItemProps) {
 				<Image
 					width={60}
 					height={60}
-					src="../assets/images/icons/plane-dotted.svg"
+					src="/assets/images/icons/plane-dotted.svg"
 					alt="icon"
 				/>
 				<div className="flex flex-col gap-[2px] text-center">

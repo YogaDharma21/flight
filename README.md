@@ -1,6 +1,6 @@
-# Starter Kit
+# Flight
 
-A **polyglot monorepo** template for managing multiple independent projects in various languages and frameworks.
+A **polyglot monorepo** for managing multiple independent projects in various languages and frameworks.
 
 ## Philosophy
 
@@ -11,12 +11,13 @@ A **polyglot monorepo** template for managing multiple independent projects in v
 ## Project Structure
 
 ```
-apps/           # All projects (web, mobile, desktop, backend, cli)
-├── web/        # Frontend applications
-├── mobile/     # Mobile applications
-├── desktop/    # Desktop applications
+apps/
 ├── backend/    # Backend services
-└── cli/        # Command-line tools
+├── cli/        # Command-line tools
+├── desktop/    # Desktop applications
+├── extension/  # Browser extensions
+├── mobile/     # Mobile applications
+└── website/    # Web applications
 
 docker/         # Docker configurations
 docs/           # Architecture documentation
@@ -30,22 +31,6 @@ scripts/        # Utility scripts
 
 - [Node.js](https://nodejs.org/) (for JS/TS projects)
 - [Docker](https://www.docker.com/) (for containerization)
-- [Python](https://www.python.org/) (for Python projects)
-- [Go](https://go.dev/) (for Go projects)
-- [Rust](https://www.rust-lang.org/) (for Rust projects)
-
-### Creating a New App
-
-1. Navigate to the appropriate folder under `apps/`
-2. Initialize your project:
-
-```bash
-# Example: Creating a new web app
-cd apps/web
-npm create vite@latest my-app -- --template react
-```
-
-3. Update the CI workflow in `.github/workflows/ci.yml` if needed
 
 ### Running with Docker
 
@@ -54,15 +39,15 @@ npm create vite@latest my-app -- --template react
 docker-compose -f docker/docker-compose.yml up
 
 # Start specific service
-docker-compose -f docker/docker-compose.yml up web
+docker-compose -f docker/docker-compose.yml up website
 ```
 
 ## CI/CD
 
 This repository uses GitHub Actions with path-based filtering:
-- Changes to `apps/web/**` trigger web app builds
+- Changes to `apps/website/**` trigger website builds
 - Changes to `apps/backend/**` trigger backend builds
-- Each app category has its own job
+- Each app has its own job
 
 ## License
 

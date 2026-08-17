@@ -26,15 +26,7 @@ export const getCityFilter = async () => {
 
 export const getAirplanes = async () => {
 	try {
-		const data = await prisma.airplane.findMany({
-			where: {
-				flight: {
-					every: {
-						id: undefined,
-					},
-				},
-			},
-		});
+		const data = await prisma.airplane.findMany();
 
 		return data;
 	} catch (error) {
