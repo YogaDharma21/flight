@@ -55,8 +55,15 @@ export async function handleSignIn(
 		};
 	}
 
+	if (existingUser.role !== "ADMIN") {
+		return {
+			errorTitle: "Error",
+			errorDesc: ["Akses ditolak. Anda bukan admin"],
+		};
+	}
+
 	const session = await lucia.createSession(existingUser.id, {});
-	const sessionCookie = await lucia.createSessionCookie(session.id);
+	const sessionCookie = lucia.createSessionCookie(session.id);
 
 	cookies().set(
 		sessionCookie.name,

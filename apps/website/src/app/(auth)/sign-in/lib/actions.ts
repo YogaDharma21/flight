@@ -55,13 +55,17 @@ export async function signInUser(
 	}
 
 	const session = await lucia.createSession(existingUser.id, {});
-	const sessionCookie = await lucia.createSessionCookie(session.id);
+	const sessionCookie = lucia.createSessionCookie(session.id);
 
 	cookies().set(
 		sessionCookie.name,
 		sessionCookie.value,
 		sessionCookie.attributes
 	);
+
+	if (existingUser.role === "ADMIN") {
+		return redirect("/dashboard");
+	}
 
 	return redirect("/");
 }
